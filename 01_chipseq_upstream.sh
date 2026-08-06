@@ -128,11 +128,13 @@ for ENTRY in "${SAMPLES[@]}"; do
   IFS=':' read -r SAMPLE R1 R2 INPUT <<< "${ENTRY}"
   echo "  Aligning: ${SAMPLE}"
 
-  TRIM_R1="${TRIM_DIR}/$(basename ${R1%.fastq.gz})_trimmed.fq.gz"
   SAM_OUT="${ALIGN_DIR}/${SAMPLE}.sam"
 
   if [ -n "${R2}" ]; then
-    TRIM_R2="${TRIM_DIR}/$(basename ${R2%.fastq.gz})_trimmed.fq.gz"
+    # Paired-end: Trim Galore's --paired mode names outputs *_val_1.fq.gz /
+    # *_val_2.fq.gz (NOT *_trimmed.fq.gz - that suffix is single-end only).
+    TRIM_R1="${TRIM_DIR}/$(basename ${R1%.fastq.gz})_val_1.fq.gz"
+    TRIM_R2="${TRIM_DIR}/$(basename ${R2%.fastq.gz})_val_2.fq.gz"
     bowtie2 \
       -x "${GENOME_INDEX}" \
       -1 "${TRIM_R1}" \
@@ -145,6 +147,8 @@ for ENTRY in "${SAMPLES[@]}"; do
       -S "${SAM_OUT}" \
       2> "${QC_DIR}/${SAMPLE}_bowtie2.log"
   else
+    # Single-end: Trim Galore names output *_trimmed.fq.gz
+    TRIM_R1="${TRIM_DIR}/$(basename ${R1%.fastq.gz})_trimmed.fq.gz"
     bowtie2 \
       -x "${GENOME_INDEX}" \
       -U "${TRIM_R1}" \
