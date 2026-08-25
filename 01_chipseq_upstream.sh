@@ -2,7 +2,7 @@
 set -euo pipefail
 # ==============================================================================
 # ChIP-Seq / CUT&RUN Upstream Processing Pipeline
-# Author: CompBio-ResearchAnalyst
+# Author: Rahul V Sangoji
 #
 # Description:
 #   Quality control, adapter trimming, alignment, deduplication, and peak
