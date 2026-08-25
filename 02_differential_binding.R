@@ -1,6 +1,6 @@
 # ==============================================================================
 # ChIP-Seq / CUT&RUN Downstream Analysis - Differential Binding
-# Author: CompBio-ResearchAnalyst
+# Author: Rahul V Sangoji
 #
 # Description:
 #   Downstream analysis pipeline for ChIP-seq or CUT&RUN data. Performs
